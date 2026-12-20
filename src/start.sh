@@ -30,17 +30,6 @@ if [ ! -x "$COMFY_PYTHON" ]; then
     COMFY_PYTHON="python"
 fi
 
-echo "worker-comfyui: COMFY_PYTHON=$COMFY_PYTHON"
-if [ -x "/comfyui/.venv/bin/python" ]; then
-    echo "worker-comfyui: Found /comfyui/.venv/bin/python"
-else
-    echo "worker-comfyui: /comfyui/.venv/bin/python not found"
-fi
-
-python -c "import sys; print('worker-comfyui: python executable ->', sys.executable)" 2>&1 || true
-"$COMFY_PYTHON" -c "import sys; print('worker-comfyui: COMFY_PYTHON executable ->', sys.executable)" 2>&1 || true
-"$COMFY_PYTHON" -c "import torch; print('worker-comfyui: torch version ->', torch.__version__)" 2>&1 || true
-
 # ---------------------------------------------------------------------------
 # GPU pre-flight check
 # Verify that the GPU is accessible before starting ComfyUI. If PyTorch
